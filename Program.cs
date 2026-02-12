@@ -15,7 +15,39 @@ if (!File.Exists(file))
 }
 else
 {
-    //do basically everything
+    //parallel lists of character details
+    List<UInt64> Ids = [];
+    List<string> Names = [];
+    List<string?> Descriptions = [];
+    List<string> Species = [];
+    List<string> FirstAppearances = [];
+    List<string> YearsCreated = [];
+    try
+    {
+        StreamReader sr = new(file);
+        // first line contains column headers
+        sr.ReadLine();
+        while (!sr.EndOfStream)
+        {
+            string? line = sr.ReadLine();
+            if (line is not null)
+            {
+                // character details are separated with comma(,)
+                string[] characterDetails = line.Split(',');
+                Ids.Add(UInt64.Parse(characterDetails[0]));
+                Names.Add(characterDetails[1]);
+                Descriptions.Add(characterDetails[2]);
+                Species.Add(characterDetails[3]);
+                FirstAppearances.Add(characterDetails[4]);
+                YearsCreated.Add(characterDetails[5]);
+            }
+        }
+        sr.Close();
+    }
+    catch (Exception ex)
+    {
+        logger.Error(ex.Message);
+    }
 }
 
 logger.Info("Program ended");
