@@ -48,6 +48,7 @@ else
     {
         logger.Error(ex.Message);
     }
+    string? choice;
     do
     {
         // display choices to user
