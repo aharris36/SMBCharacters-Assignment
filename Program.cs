@@ -20,7 +20,7 @@ else
     List<string> Names = [];
     List<string?> Descriptions = [];
     List<string> Species = [];
-    List<string> FirstAppearances = [];
+    List<string?> FirstAppearances = [];
     List<string> YearsCreated = [];
     try
     {
@@ -62,7 +62,54 @@ else
 
         if (choice == "1")
         {
-            //tbd
+            // Add Character
+            Console.WriteLine("Enter new character name: ");
+            string? Name = Console.ReadLine();
+            if (!string.IsNullOrEmpty(Name)){
+                // check for duplicate name
+                List<string> LowerCaseNames = Names.ConvertAll(n => n.ToLower());
+                if (LowerCaseNames.Contains(Name.ToLower()))
+                {
+                    logger.Info($"Duplicate name {Name}");
+                }
+                else
+                {
+                    // generate id - use max value in Ids + 1
+                    UInt64 Id = Ids.Max() + 1;
+                    Console.WriteLine("Enter description:");
+                    string? Description = Console.ReadLine();
+                    Console.WriteLine("Enter species:");
+                    string? newSpecies = Console.ReadLine();
+                    if (string.IsNullOrEmpty(newSpecies)){
+                        logger.Error("You must enter a species");
+                    }
+                    else{
+                        Console.WriteLine("Enter the game the character first appeared:");
+                        string? FirstAppearance = Console.ReadLine();
+                        Console.WriteLine("Enter year this character was created:");
+                        string? YearCreated = Console.ReadLine();
+                        if (string.IsNullOrEmpty(YearCreated)){
+                                logger.Info("No year entered, assuming current.");
+                                YearCreated = "2026";
+                        }
+                        // create file from data
+                        StreamWriter sw = new(file, true);
+                        sw.WriteLine($"{Id},{Name},{Description},{newSpecies},{FirstAppearance},{YearCreated}");
+                        sw.Close();
+                        // add new character details to Lists
+                        Ids.Add(Id);
+                        Names.Add(Name);
+                        Descriptions.Add(Description);
+                        Species.Add(newSpecies);
+                        FirstAppearances.Add(FirstAppearance);
+                        YearsCreated.Add(YearCreated);
+                        // log transaction
+                        logger.Info($"Character id {Id} added");
+                    }
+                }
+            } else {
+                logger.Error("You must enter a name");
+            }
         }
         else if (choice == "2")
         {
