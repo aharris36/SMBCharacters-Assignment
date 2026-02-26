@@ -57,57 +57,51 @@ else
 
         if (choice == "1")
         {
-            Console.WriteLine("To be refactord!");
-            /*
             // Add Character
+            Character character = new();
             Console.WriteLine("Enter new character name: ");
-            string? Name = Console.ReadLine();
-            if (!string.IsNullOrEmpty(Name)){
+            character.Name = Console.ReadLine() ?? string.Empty;
+            if (!string.IsNullOrEmpty(character.Name)){
                 // check for duplicate name
-                List<string> LowerCaseNames = Names.ConvertAll(n => n.ToLower());
-                if (LowerCaseNames.Contains(Name.ToLower()))
+                List<string> LowerCaseNames = characters.ConvertAll(character => character.Name.ToLower());
+                if (LowerCaseNames.Contains(character.Name.ToLower()))
                 {
-                    logger.Info($"Duplicate name {Name}");
+                    logger.Info($"Duplicate name {character.Name}");
                 }
                 else
                 {
                     // generate id - use max value in Ids + 1
-                    UInt64 Id = Ids.Max() + 1;
+                    character.Id = characters.Max(character => character.Id) + 1;
                     Console.WriteLine("Enter description:");
-                    string? Description = Console.ReadLine();
+                    character.Description = Console.ReadLine() ?? string.Empty;
                     Console.WriteLine("Enter species:");
-                    string? newSpecies = Console.ReadLine();
-                    if (string.IsNullOrEmpty(newSpecies)){
+                    character.Species = Console.ReadLine() ?? string.Empty;
+                    if (string.IsNullOrEmpty(character.Species)){
                         logger.Error("You must enter a species");
                     }
                     else{
                         Console.WriteLine("Enter the game the character first appeared:");
-                        string? FirstAppearance = Console.ReadLine();
+                        character.FirstAppearance = Console.ReadLine() ?? string.Empty;
                         Console.WriteLine("Enter year this character was created:");
-                        string? YearCreated = Console.ReadLine();
-                        if (string.IsNullOrEmpty(YearCreated)){
+                        character.YearCreated = Console.ReadLine() ?? string.Empty;
+                        if (string.IsNullOrEmpty(character.YearCreated)){
                                 logger.Info("No year entered, assuming current.");
-                                YearCreated = "2026";
+                                character.YearCreated = "2026";
                         }
                         // create file from data
                         StreamWriter sw = new(file, true);
-                        sw.WriteLine($"{Id},{Name},{Description},{newSpecies},{FirstAppearance},{YearCreated}");
+                        sw.WriteLine($"{character.Id},{character.Name},{character.Description},{character.Species},{character.FirstAppearance},{character.YearCreated}");
                         sw.Close();
-                        // add new character details to Lists
-                        Ids.Add(Id);
-                        Names.Add(Name);
-                        Descriptions.Add(Description);
-                        Species.Add(newSpecies);
-                        FirstAppearances.Add(FirstAppearance);
-                        YearsCreated.Add(YearCreated);
+                        // add new character to characters
+                        characters.Add(character);
                         // log transaction
-                        logger.Info($"Character id {Id} added");
+                        logger.Info($"Character id {character.Id} added");
                     }
                 }
-            } else {
+            } 
+            else {
                 logger.Error("You must enter a name");
             }
-            */
         }
         else if (choice == "2")
         {
@@ -117,7 +111,6 @@ else
             {
                 // display character details
                 Console.WriteLine(character.Display());
-                Console.WriteLine("the loop is running??");
             }
         }
     } while (choice == "1" || choice == "2");
