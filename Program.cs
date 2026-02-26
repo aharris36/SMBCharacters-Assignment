@@ -6,8 +6,6 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 
 logger.Info("Program started");
 
-Console.WriteLine("Hello World!");
-
 string file = "Mario.csv";
 if (!File.Exists(file))
 {
@@ -36,6 +34,7 @@ else
                 character.Species = characterDetails[3];
                 character.FirstAppearance = characterDetails[4];
                 character.YearCreated = characterDetails[5];
+                characters.Add(character);
             }
         }
         sr.Close();
@@ -112,22 +111,14 @@ else
         }
         else if (choice == "2")
         {
-            Console.WriteLine("To be refactord!");
-            /*
             // Display All Characters
             // loop thru Lists
-            for (int i = 0; i < Ids.Count; i++)
+            foreach (Character character in characters)
             {
                 // display character details
-                Console.WriteLine($"Id: {Ids[i]}");
-                Console.WriteLine($"Name: {Names[i]}");
-                Console.WriteLine($"Description: {Descriptions[i]}");
-                Console.WriteLine($"Species: {Species[i]}");
-                Console.WriteLine($"First Appearance: {FirstAppearances[i]}");
-                Console.WriteLine($"Year Created: {YearsCreated[i]}");
-                Console.WriteLine();
+                Console.WriteLine(character.Display());
+                Console.WriteLine("the loop is running??");
             }
-            */
         }
     } while (choice == "1" || choice == "2");
 }
