@@ -16,12 +16,7 @@ if (!File.Exists(file))
 else
 {
     //parallel lists of character details
-    List<UInt64> Ids = [];
-    List<string> Names = [];
-    List<string?> Descriptions = [];
-    List<string> Species = [];
-    List<string?> FirstAppearances = [];
-    List<string> YearsCreated = [];
+    List<Character> characters = [];
     try
     {
         StreamReader sr = new(file);
@@ -32,14 +27,15 @@ else
             string? line = sr.ReadLine();
             if (line is not null)
             {
+                Character character = new();
                 // character details are separated with comma(,)
                 string[] characterDetails = line.Split(',');
-                Ids.Add(UInt64.Parse(characterDetails[0]));
-                Names.Add(characterDetails[1]);
-                Descriptions.Add(characterDetails[2]);
-                Species.Add(characterDetails[3]);
-                FirstAppearances.Add(characterDetails[4]);
-                YearsCreated.Add(characterDetails[5]);
+                character.Id = UInt64.Parse(characterDetails[0]);
+                character.Name = characterDetails[1];
+                character.Description = characterDetails[2];
+                character.Species = characterDetails[3];
+                character.FirstAppearance = characterDetails[4];
+                character.YearCreated = characterDetails[5];
             }
         }
         sr.Close();
@@ -62,6 +58,8 @@ else
 
         if (choice == "1")
         {
+            Console.WriteLine("To be refactord!");
+            /*
             // Add Character
             Console.WriteLine("Enter new character name: ");
             string? Name = Console.ReadLine();
@@ -110,9 +108,12 @@ else
             } else {
                 logger.Error("You must enter a name");
             }
+            */
         }
         else if (choice == "2")
         {
+            Console.WriteLine("To be refactord!");
+            /*
             // Display All Characters
             // loop thru Lists
             for (int i = 0; i < Ids.Count; i++)
@@ -126,6 +127,7 @@ else
                 Console.WriteLine($"Year Created: {YearsCreated[i]}");
                 Console.WriteLine();
             }
+            */
         }
     } while (choice == "1" || choice == "2");
 }
